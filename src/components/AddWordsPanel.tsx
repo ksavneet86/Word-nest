@@ -23,6 +23,7 @@ export function AddWordsPanel({
   onDeleteList,
   onRequestMove,
   onReorder,
+  pickerFooter,
   onSave,
 }: {
   tree: SectionTree;
@@ -40,6 +41,7 @@ export function AddWordsPanel({
   onDeleteList: (name: string) => Promise<void>;
   onRequestMove: (kind: "library" | "folder" | "list", name: string) => void;
   onReorder: (kind: "library" | "folder" | "list", name: string, direction: "earlier" | "later") => void;
+  pickerFooter?: React.ReactNode;
   onSave: (listId: string, target: TreeSelection, words: GeneratedWord[]) => Promise<void>;
 }) {
   const [mode, setMode] = useState<"type" | "upload">("type");
@@ -194,6 +196,7 @@ export function AddWordsPanel({
           onRequestMove={onRequestMove}
           onReorder={onReorder}
         />
+        {pickerFooter && <div className="mt-4 pt-4 border-t border-slate-100">{pickerFooter}</div>}
       </div>
 
       {canGenerate && (

@@ -12,6 +12,7 @@ import { WordSearch } from "@/components/WordSearch";
 import { LibraryPicker, type TreeSelection } from "@/components/LibraryPicker";
 import { AddWordsPanel } from "@/components/AddWordsPanel";
 import { MoveCopyModal } from "@/components/MoveCopyModal";
+import { CopyPasteBar } from "@/components/CopyPasteBar";
 import { FlashcardsFlow } from "@/components/FlashcardsFlow";
 import { SentenceFlow } from "@/components/SentenceFlow";
 import { FillBlankFlow } from "@/components/FillBlankFlow";
@@ -388,6 +389,18 @@ export function SectionView({
           onDeleteList={deleteList}
           onRequestMove={requestMove}
           onReorder={reorderItem}
+          pickerFooter={
+            <CopyPasteBar
+              tree={tree}
+              selection={selection}
+              onSelect={setSelection}
+              learnerId={learnerId}
+              learnerName={learnerName}
+              sectionKey={sectionKey}
+              color={meta.color}
+              refetch={refetch}
+            />
+          }
           onSave={saveWords}
         />
       )}
@@ -411,6 +424,18 @@ export function SectionView({
             onRequestMove={requestMove}
             onReorder={reorderItem}
           />
+          <div className="mt-4 pt-4 border-t border-slate-100">
+            <CopyPasteBar
+              tree={tree}
+              selection={selection}
+              onSelect={setSelection}
+              learnerId={learnerId}
+              learnerName={learnerName}
+              sectionKey={sectionKey}
+              color={meta.color}
+              refetch={refetch}
+            />
+          </div>
         </div>
       )}
 

@@ -34,7 +34,7 @@ export async function POST(request: NextRequest, ctx: Ctx) {
     }
 
     const created = await cloneListInto(list.id, targetFolderId);
-    return NextResponse.json({ ok: true, list: { id: created.id, name: created.name } });
+    return NextResponse.json({ ok: true, list: { id: created.id, name: created.name }, wordCount: created.wordCount });
   } catch (e) {
     return handleApiError(e);
   }

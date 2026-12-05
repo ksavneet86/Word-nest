@@ -6,6 +6,7 @@ import { assertLibraryOwnership } from "@/lib/server/tree";
 import { getLearnerOrThrow } from "@/lib/server/learners";
 import { cloneLibraryInto } from "@/lib/server/transfer";
 import { prisma } from "@/lib/server/db";
+import { SECTIONS, type SectionKey } from "@/lib/constants";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -14,9 +15,12 @@ export async function POST(request: NextRequest, ctx: Ctx) {
   try {
     const user = await requireUser();
     const { id } = await ctx.params;
-    const { targetLearnerId, mode } = await request.json();
+    const { targetLearnerId, mode, targetSection } = await request.json();
     if (!targetLearnerId || (mode !== "move" && mode !== "copy")) {
       throw new BadRequestError("targetLearnerId and a valid mode are required");
+    }
+    if (targetSection !== undefined && !(targetSection in SECTIONS)) {
+      throw new BadRequestError("Unknown section");
     }
 
     const library = await assertLibraryOwnership(id, user);
@@ -34,8 +38,12 @@ export async function POST(request: NextRequest, ctx: Ctx) {
       return NextResponse.json({ ok: true });
     }
 
-    const created = await cloneLibraryInto(library.id, targetLearnerId);
-    return NextResponse.json({ ok: true, library: { id: created.id, name: created.name } });
+    const created = await cloneLibraryInto(library.id, targetLearnerId, targetSection as SectionKey | undefined);
+    return NextResponse.json({
+      ok: true,
+      library: { id: created.id, name: created.name },
+      wordCount: created.wordCount,
+    });
   } catch (e) {
     return handleApiError(e);
   }

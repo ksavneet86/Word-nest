@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { UserButton } from "@clerk/nextjs";
 import { Award, Loader2, Settings2, Sparkles, Star } from "lucide-react";
 import { ProfileBar } from "@/components/ProfileBar";
@@ -10,6 +10,7 @@ import { AvatarShop } from "@/components/AvatarShop";
 import { BadgesModal } from "@/components/BadgesModal";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
 import { SettingsContext } from "@/lib/settings-context";
+import { ClipboardContext, type ClipboardItem } from "@/lib/clipboard-context";
 import { SECTIONS, SETTINGS_DEFAULTS, ZOOM_LEVELS, type SectionKey, type LearnerSettings } from "@/lib/constants";
 import type { LearnerSummary } from "@/lib/types";
 
@@ -28,6 +29,8 @@ export function AppShell() {
   const [showSettings, setShowSettings] = useState(false);
   const [showAvatarShop, setShowAvatarShop] = useState(false);
   const [showBadges, setShowBadges] = useState(false);
+  const [clip, setClip] = useState<ClipboardItem | null>(null);
+  const clipboardValue = useMemo(() => ({ clip, setClip }), [clip]);
 
   useEffect(() => {
     (async () => {
@@ -136,6 +139,7 @@ export function AppShell() {
 
   return (
     <SettingsContext.Provider value={settings}>
+     <ClipboardContext.Provider value={clipboardValue}>
       <div className="min-h-screen bg-[#F7FAFC]">
         <header className="px-5 pt-6 pb-4 bg-white border-b border-slate-100 sticky top-0 z-10 space-y-3">
           <div className="flex items-center justify-between">
@@ -218,6 +222,7 @@ export function AppShell() {
 
         <ScrollToTopButton />
       </div>
+     </ClipboardContext.Provider>
     </SettingsContext.Provider>
   );
 }
